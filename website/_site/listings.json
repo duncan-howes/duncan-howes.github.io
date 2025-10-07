@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/new-post-with-plots.html",
       "/posts/posting.html"
     ]
   }

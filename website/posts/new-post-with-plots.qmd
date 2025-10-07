@@ -1,0 +1,54 @@
+---
+title: "Visualizing Data with ggplot and plotly"
+author: "Duncan Howes"
+date: today
+description: "A demonstration of static and interactive plots in a Quarto blog post."
+categories: [R, visualization, ggplot]
+---
+
+This is a new post to demonstrate how to include data visualizations in a Quarto website.
+
+## Static Plot with ggplot2
+
+Here is a static plot created using the `ggplot2` package in R. It shows the relationship between car weight and miles per gallon from the `mtcars` dataset.
+
+```{r}
+#| label: fig-mtcars
+#| fig-cap: "A scatter plot of vehicle weight vs. miles per gallon."
+
+library(ggplot2)
+
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(
+    title = "Fuel Efficiency vs. Weight",
+    x = "Weight (1000 lbs)",
+    y = "Miles per Gallon (MPG)"
+  )
+```
+
+The plot above is a standard static image. It's great for reports and articles where interactivity isn't needed.
+
+## Interactive Plot with plotly
+
+Now, let's make an interactive version of the same plot using `plotly`. We can easily convert a `ggplot` object to a `plotly` object.
+
+```{r}
+#| label: fig-plotly-mtcars
+#| fig-cap: "An interactive scatter plot of vehicle weight vs. miles per gallon."
+#install.packages("plotly", quiet = F)
+
+#library(plotly)
+
+p <- ggplot(mtcars, aes(x = wt, y = mpg, text = rownames(mtcars))) +
+  geom_point() +
+  labs(
+    title = "Fuel Efficiency vs. Weight (Interactive)",
+    x = "Weight (1000 lbs)",
+    y = "Miles per Gallon (MPG)"
+  )
+
+#ggplotly(p, tooltip = "text")
+```
+
+You can hover over the points in the plot above to see details about each car. This kind of interactivity can be very powerful for exploring data.

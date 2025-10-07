@@ -11,7 +11,7 @@
     "href": "blog.html",
     "title": "Writing",
     "section": "",
-    "text": "Nothing of note to see here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPost 1\n\n\n\n\n\nWell this aught to be …\n\n\n\n\n\nMar 21, 2025\n\n\n\n\n\n\nNo matching items"
+    "text": "Nothing of note to see here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVisualizing Data with ggplot and plotly\n\n\n\n\n\n\nR\n\n\nvisualization\n\n\nggplot\n\n\nplotly\n\n\n\nA demonstration of static and interactive plots in a Quarto blog post.\n\n\n\n\n\nJun 22, 2025\n\n\nDuncan Howes\n\n\n\n\n\n\n\n\n\n\n\n\nPost 1\n\n\n\n\n\nWell this aught to be …\n\n\n\n\n\nMar 21, 2025\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -33,5 +33,26 @@
     "title": "Some Stuff",
     "section": "Other",
     "text": "Other\nTo learn more check out about"
+  },
+  {
+    "objectID": "posts/new-post-with-plots.html",
+    "href": "posts/new-post-with-plots.html",
+    "title": "Visualizing Data with ggplot and plotly",
+    "section": "",
+    "text": "This is a new post to demonstrate how to include data visualizations in a Quarto website."
+  },
+  {
+    "objectID": "posts/new-post-with-plots.html#static-plot-with-ggplot2",
+    "href": "posts/new-post-with-plots.html#static-plot-with-ggplot2",
+    "title": "Visualizing Data with ggplot and plotly",
+    "section": "Static Plot with ggplot2",
+    "text": "Static Plot with ggplot2\nHere is a static plot created using the ggplot2 package in R. It shows the relationship between car weight and miles per gallon from the mtcars dataset.\n\nlibrary(ggplot2)\n\nggplot(mtcars, aes(x = wt, y = mpg)) +\n  geom_point() +\n  labs(\n    title = \"Fuel Efficiency vs. Weight\",\n    x = \"Weight (1000 lbs)\",\n    y = \"Miles per Gallon (MPG)\"\n  )\n\n\n\n\n\n\n\nFigure 1: A scatter plot of vehicle weight vs. miles per gallon.\n\n\n\n\n\nThe plot above is a standard static image. It’s great for reports and articles where interactivity isn’t needed."
+  },
+  {
+    "objectID": "posts/new-post-with-plots.html#interactive-plot-with-plotly",
+    "href": "posts/new-post-with-plots.html#interactive-plot-with-plotly",
+    "title": "Visualizing Data with ggplot and plotly",
+    "section": "Interactive Plot with plotly",
+    "text": "Interactive Plot with plotly\nNow, let’s make an interactive version of the same plot using plotly. We can easily convert a ggplot object to a plotly object.\n\n#install.packages(\"plotly\", quiet = F)\n\n#library(plotly)\n\np &lt;- ggplot(mtcars, aes(x = wt, y = mpg, text = rownames(mtcars))) +\n  geom_point() +\n  labs(\n    title = \"Fuel Efficiency vs. Weight (Interactive)\",\n    x = \"Weight (1000 lbs)\",\n    y = \"Miles per Gallon (MPG)\"\n  )\n\n#ggplotly(p, tooltip = \"text\")\n\nYou can hover over the points in the plot above to see details about each car. This kind of interactivity can be very powerful for exploring data."
   }
 ]

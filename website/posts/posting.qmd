@@ -1,5 +1,5 @@
 --- 
-title: "Post 1"
+title: "Init"
 description: "Well this aught to be ..."
 date: "3/21/2025"
 ---
